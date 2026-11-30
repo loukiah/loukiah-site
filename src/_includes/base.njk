@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ seoTitle or title or (site.name + " — Film director & portrait photographer in Berlin") }}</title>
 <meta name="description" content="{{ seoDescription or description or site.description }}">
+{% if noindex %}<meta name="robots" content="noindex">{% endif %}
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
 <link rel="icon" type="image/png" sizes="32x32" href="/media/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="/media/brand/apple-touch-icon.png">
