@@ -25,6 +25,7 @@ a{color:#161514}
 .role{font-family:'Instrument Sans',sans-serif;font-size:21px;line-height:1.15;color:#fff}
 .now b{font-family:'Instrument Sans',sans-serif;font-weight:400;font-size:20px;margin-left:8px}
 .cover-link{position:absolute;inset:0;z-index:4;cursor:pointer}
+.bookp{font-family:'Instrument Sans',sans-serif;font-size:15px;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;opacity:.9;letter-spacing:-.01em}.bookp:hover{opacity:1}
 .enter{font-family:'Instrument Sans',sans-serif;font-style:normal;font-size:46px;line-height:1;text-decoration:none;color:#fff}
 .enter:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:10px}
 .mast{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;padding:40px 40px 48px}
