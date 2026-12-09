@@ -94,7 +94,7 @@
         render();
       }));
       $("[data-lb-about]", lb).textContent = f.about || "";
-      $("[data-lb-credits]", lb).innerHTML = (f.client ? '<p class="cl"><span class="r">Client</span><span class="nm">' + (f.client.u ? '<a class="ext" href="' + esc(f.client.u) + '" target="_blank" rel="noopener">' + esc(f.client.n) + "</a>" : esc(f.client.n)) + "</span></p>" : "") + (f.credits || []).map((c) => '<p><span class="r">' + esc(c.r) + '</span><span class="nm">' + esc(c.n) + "</span></p>").join("");
+      $("[data-lb-credits]", lb).innerHTML = (f.client ? '<p class="cl"><span class="r">Client</span><span class="nm">' + (f.client.u ? '<a class="ext" href="' + esc(f.client.u) + '" target="_blank" rel="noopener">' + esc(f.client.n) + "</a>" : esc(f.client.n)) + "</span></p>" : "") + (f.credits || []).map((c) => '<p><span class="r">' + esc(c.r) + '</span><span class="nm">' + (c.u ? '<a class="ext" href="' + esc(c.u) + '" target="_blank" rel="noopener">' + esc(c.n) + "</a>" : esc(c.n)) + "</span></p>").join("");
       $("[data-lb-fest]", lb).innerHTML = (f.laurels || []).map((l) => '<img src="' + esc(l.img) + '" alt="' + esc(l.t) + '" title="' + esc(l.t) + '">').join("");
       lb.setAttribute("aria-label", f.c);
     }
