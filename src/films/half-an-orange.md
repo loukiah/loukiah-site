@@ -17,8 +17,6 @@ about: "One summer on a farm in Cyprus, Valeria, a reclusive young writer, meets
 credits:
   - role: "Written and directed by"
     name: "Loukia Hadjiyianni"
-  - role: "Producer"
-    name: "Andros Achilleos"
   - role: "Co-producer"
     name: "AB Seahorse Films"
   - role: "Cast"
