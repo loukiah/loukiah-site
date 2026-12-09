@@ -7,7 +7,7 @@ eleventyComputed:
 ---
 <main class="filmpage">
 <div class="lb-in">
-<a class="back" href="/films/">← All films</a>
+<a class="back" href="/films/">All films</a>
 {% set first = parts[0].video if parts and parts.length else video %}
 <div class="lb-frame" data-frame>
 {% if first %}<button type="button" class="lb-play" data-embed="{{ first | vimeo }}" aria-label="Play {{ title }}">{% if poster %}<img src="{{ poster }}" alt="Still from {{ title }} by Loukia Hadjiyianni">{% endif %}<span>Play</span></button>

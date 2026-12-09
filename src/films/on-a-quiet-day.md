@@ -1,7 +1,7 @@
 ---
 title: "On a Quiet Day"
 slug: on-a-quiet-day
-type: "short film"
+type: "fiction"
 category: narrative
 order: 2
 published: true
@@ -13,7 +13,7 @@ credits:
   - role: "Written and directed by"
     name: "Loukia Hadjiyianni"
   - role: "Produced by"
-    name: "A.B. Seahorse"
+    name: "AB Seahorse Films"
   - role: "Assistant director"
     name: "Mikaella Christodoulides"
   - role: "Supported by"

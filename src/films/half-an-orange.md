@@ -1,7 +1,7 @@
 ---
 title: "Half an Orange"
 slug: half-an-orange
-type: "short film"
+type: "fiction"
 category: narrative
 order: 5
 published: true
@@ -15,12 +15,12 @@ parts:
     video: "https://vimeo.com/1169944184"
 about: "One summer on a farm in Cyprus, Valeria, a reclusive young writer, meets the free-spirited Antigone at a party. Between the fields and the sea, the two grow close, and Valeria finds something new to write about."
 credits:
-  - role: "Written, directed and produced by"
+  - role: "Written and directed by"
     name: "Loukia Hadjiyianni"
   - role: "Producer"
     name: "Andros Achilleos"
   - role: "Co-producer"
-    name: "A.B. Seahorse Film Productions"
+    name: "AB Seahorse Films"
   - role: "Cast"
     name: "Melissa Zanga, Thekla Flouri"
   - role: "Director of photography"

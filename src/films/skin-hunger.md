@@ -1,7 +1,7 @@
 ---
 title: "Skin Hunger"
 slug: skin-hunger
-type: "short film"
+type: "fiction"
 category: narrative
 order: 10
 published: true

@@ -3,7 +3,7 @@ layout: base.njk
 section: films
 permalink: /films/
 title: "Films — Loukia Hadjiyianni, film director in Berlin"
-description: "Short films, music videos and commercials directed by Loukia Hadjiyianni, film director based in Berlin. Half an Orange, Skin Hunger, On a Quiet Day, Ludmila’s Apple Pie and more."
+description: "Narrative films, music videos and commercials directed by Loukia Hadjiyianni, film director based in Berlin. Half an Orange, Skin Hunger, On a Quiet Day, Ludmila’s Apple Pie and more."
 ---
 <h1 class="sr">Films directed by Loukia Hadjiyianni</h1>
 <div class="tabs" role="group" aria-label="Filter" data-base="{{ '/films/' | url }}"><button type="button" class="tab on" aria-pressed="true" data-cat="all">All</button><button type="button" class="tab" aria-pressed="false" data-cat="commercial">Commercial</button><button type="button" class="tab" aria-pressed="false" data-cat="narrative">Narrative</button></div>
@@ -16,8 +16,8 @@ description: "Short films, music videos and commercials directed by Loukia Hadji
 <div class="lb" role="dialog" aria-modal="true" hidden>
 <button class="lb-x" type="button" data-lb-close>Close</button>
 <div class="lb-in" data-lb-in>
-<div class="lb-stage"><div class="lb-frame" data-frame></div><button class="lb-nav lb-prev" type="button" data-lb-nav="-1" aria-label="Previous film"><span>←</span></button><button class="lb-nav lb-next" type="button" data-lb-nav="1" aria-label="Next film"><span>→</span></button></div>
-<div class="lb-meta"><span class="c" data-lb-title></span><span class="lb-parts" data-lb-parts></span></div>
+<div class="lb-stage"><div class="lb-frame" data-frame></div></div>
+<div class="lb-meta"><span class="c" data-lb-title></span><span class="lb-parts" data-lb-parts></span><span class="lb-steps"><button type="button" data-lb-nav="-1">Previous</button><button type="button" data-lb-nav="1">Next</button></span></div>
 <div class="lb-info"><div class="lb-left"><p class="lb-about" data-lb-about></p><div class="lb-fest" data-lb-fest></div></div><div class="lb-credits" data-lb-credits></div></div>
 </div>
 </div>

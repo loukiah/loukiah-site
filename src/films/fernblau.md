@@ -1,7 +1,7 @@
 ---
 title: "Fernblau"
 slug: fernblau
-type: "short film, 2026"
+type: "fiction, 2026"
 category: narrative
 order: 12
 published: false

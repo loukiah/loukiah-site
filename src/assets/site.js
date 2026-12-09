@@ -38,6 +38,8 @@
   }
   function startEmbed(frame, src, title) {
     frame.innerHTML = '<iframe src="' + esc(src) + '" title="' + esc(title) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+    const ifr = frame.firstChild;
+    ifr.addEventListener("load", () => ifr.contentWindow.postMessage(JSON.stringify({ method: "addEventListener", value: "ended" }), "https://player.vimeo.com"));
   }
 
   // film page (static)
@@ -76,6 +78,7 @@
     const lb = $(".lb"), frame = $("[data-frame]", lb);
     let cur = null, pv = 0, lastFocus = null;
     function render() {
+      if (typeof nextTimer !== "undefined") cancelNext();
       const f = films[cur];
       const parts = f.parts || [];
       const p = parts.length ? parts[((pv % parts.length) + parts.length) % parts.length] : null;
@@ -84,9 +87,7 @@
       else frame.innerHTML = f.loop ? '<img src="' + esc(f.poster) + '" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><video src="' + esc(f.loop) + '" autoplay muted loop playsinline style="object-fit:cover"></video>' : "";
       $("[data-lb-title]", lb).textContent = f.c;
       const pe = $("[data-lb-parts]", lb);
-      pe.innerHTML = parts.length ? '<button type="button" class="pv-a" data-d="-1" aria-label="Previous video">←</button>' +
-        parts.map((q, k) => '<button type="button" data-k="' + k + '" class="' + (q === p ? "pt-on" : "") + '">' + esc(q.n) + "</button>").join("") +
-        '<button type="button" class="pv-a" data-d="1" aria-label="Next video">→</button>' : "";
+      pe.innerHTML = parts.length ? parts.map((q, k) => '<button type="button" data-k="' + k + '" class="' + (q === p ? "pt-on" : "") + '">' + esc(q.n) + "</button>").join("") : "";
       $$("button", pe).forEach((b) => b.addEventListener("click", (e) => {
         e.stopPropagation();
         if (b.dataset.d) pv += +b.dataset.d; else pv = +b.dataset.k;
@@ -119,6 +120,36 @@
       if (history.replaceState) history.replaceState(null, "", films[cur].url);
     }
     $$("[data-lb-nav]", lb).forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); step(+b.dataset.lbNav); }));
+
+    // ---- auto-next: when a film ends, show "Next: title" for 3s, then play the next one
+    let nextTimer = null;
+    const cancelNext = () => { clearTimeout(nextTimer); nextTimer = null; const o = $(".lb-upnext", frame); if (o) o.remove(); };
+    const nextIndex = () => {
+      const vis = items.filter((it) => !it.classList.contains("off")).map((it) => +it.dataset.i);
+      let k = vis.indexOf(cur); if (k < 0) k = 0;
+      return vis[(k + 1) % vis.length];
+    };
+    function onEnded() {
+      if (lb.hidden || nextTimer) return;
+      const parts = films[cur].parts || [];
+      if (parts.length && pv < parts.length - 1) { pv++; render(); return; }
+      const n = nextIndex();
+      if (n === cur) return;
+      const o = document.createElement("div");
+      o.className = "lb-upnext";
+      o.innerHTML = '<span>Next: ' + esc(films[n].c) + '</span><button type="button">Cancel</button>';
+      o.querySelector("button").addEventListener("click", (e) => { e.stopPropagation(); cancelNext(); });
+      frame.appendChild(o);
+      nextTimer = setTimeout(() => { nextTimer = null; step(1); }, 3000);
+    }
+    window.addEventListener("message", (e) => {
+      if (!/vimeo\.com$/.test(new URL(e.origin).hostname)) return;
+      const ifr = $("iframe", frame); if (!ifr || e.source !== ifr.contentWindow) return;
+      let d = e.data; try { if (typeof d === "string") d = JSON.parse(d); } catch (_) { return; }
+      if (d && d.event === "ready") ifr.contentWindow.postMessage(JSON.stringify({ method: "addEventListener", value: "ended" }), e.origin);
+      if (d && d.event === "ended") onEnded();
+    });
+    lb.addEventListener("click", cancelNext, true);
     document.addEventListener("keydown", (e) => {
       if (lb.hidden) return;
       if (e.key === "ArrowRight") step(1);
