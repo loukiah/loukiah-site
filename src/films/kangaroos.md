@@ -15,12 +15,10 @@ client:
 credits:
   - role: "Director"
     name: "Loukia Hadjiyianni"
-  - role: "Production"
+  - role: "Agency"
     name: "Teufelkueche"
   - role: "Producer"
     name: "Andy Wall"
-  - role: "Co-production"
-    name: "undercurrent films"
   - role: "DOP & editing"
     name: "Benjamin Osberghaus"
   - role: "Model"
