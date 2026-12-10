@@ -21,6 +21,8 @@ parts:
     video: "https://vimeo.com/1197868392/5a0b061142"
 about: ""
 credits:
+  - role: "Artist"
+    name: "Lucie Frank"
   - role: "Director"
     name: "Loukia Hadjiyianni"
   - role: "Director of photography"
