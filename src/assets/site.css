@@ -342,3 +342,14 @@ video::-webkit-media-controls-panel{display:none!important}
 .lb-ar:focus-visible{opacity:1;outline:none}
 @media (hover:none){.lb-ar{opacity:.8;width:auto;padding:0 12px;top:auto;bottom:auto;height:100%}.lb-ar svg{width:40px;height:16px}}
 .lb-ar{top:70px;bottom:70px}
+/* contained film again: arrows sit beside it, text below peeks into view */
+.lb{padding:60px 104px 80px}
+.lb-in{width:min(1240px,100%,calc((100vh - 230px) * 16 / 9));margin:0 auto}
+.lb-in>*,.lb-in>.lb-stage,.lb-in>.lb-frame{margin-left:0;margin-right:0}
+.lb-frame{max-height:none}
+.lb-ar{top:50%;bottom:auto;transform:translateY(-50%);width:auto;max-width:none;padding:12px 0;opacity:.7}
+.lb-ar-l{left:-88px}.lb-ar-r{right:-88px}
+.lb-stage:hover .lb-ar{opacity:.7}
+.filmpage{padding:60px 104px 80px}
+@media (max-width:900px){.lb{padding:56px 16px 24px}.lb-in{width:100%}.lb-ar{display:none}}
+.lb{background:#0e0d0c}
