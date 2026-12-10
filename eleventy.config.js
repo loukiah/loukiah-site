@@ -38,7 +38,7 @@ export default function (eleventyConfig) {
         const parts = (d.parts || []).map((p) => ({ n: p.name, embed: vimeo(p.video) }));
         return {
           c: d.title, t: d.type, url: withPrefix(f.url), loop: withPrefix(d.loop || ""), poster: withPrefix(d.poster || ""),
-          embed: vimeo(d.video), parts, about: d.about || "",
+          embed: vimeo(d.video), parts, stills: (d.stills || []).map((x) => withPrefix(x)), about: d.about || "",
           client: d.client ? { n: d.client.name, u: d.client.url || "" } : null,
           credits: (d.credits || []).map((c) => ({ r: c.role, n: c.name, u: c.url || "" })),
           laurels: (d.laurels || []).map((l) => ({ t: l.text, img: withPrefix(l.image) })),

@@ -84,7 +84,11 @@
       const p = parts.length ? parts[((pv % parts.length) + parts.length) % parts.length] : null;
       const src = p ? p.embed : f.embed;
       if (src) startEmbed(frame, src, f.c + (p ? " — " + p.n : ""));
+      else if (f.stills && f.stills.length) frame.innerHTML = '<img class="lb-still" src="' + esc(f.stills[0]) + '" alt="' + esc(f.c) + ', film still">';
       else frame.innerHTML = f.loop ? '<img src="' + esc(f.poster) + '" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><video src="' + esc(f.loop) + '" autoplay muted loop playsinline style="object-fit:cover"></video>' : "";
+      { const st = $("[data-lb-stills]", lb), ss = (!src && f.stills) ? f.stills : [];
+        st.innerHTML = ss.slice(1).map((u, k) => '<button type="button" data-s="' + (k + 1) + '"><img src="' + esc(u.replace(/\.jpg$/, "-s.jpg")) + '" alt="" loading="lazy"></button>').join("");
+        $$("button", st).forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); const im = $(".lb-still", frame); if (!im) return; const k = +b.dataset.s, cur0 = im.getAttribute("src"); im.src = ss[k]; const pi = b.querySelector("img"); pi.src = cur0.replace(/\.jpg$/, "-s.jpg"); ss[k] = cur0; frame.scrollIntoView({ behavior: "smooth", block: "nearest" }); })); }
       $("[data-lb-title]", lb).textContent = f.c;
       { const nb = $('.lb-steps [data-lb-nav="1"]', lb); if (nb && typeof nextIndex === "function") { const n = nextIndex(); nb.textContent = n === cur ? "Next" : "Next: " + films[n].c; } }
       const pe = $("[data-lb-parts]", lb);
