@@ -23,4 +23,8 @@ about: ""
 credits:
   - role: "Director"
     name: "Loukia Hadjiyianni"
+  - role: "Director of photography"
+    name: "Benjamin Osberghaus"
+  - role: "Funded by"
+    name: "Initiative Musik"
 ---
