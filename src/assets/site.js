@@ -86,6 +86,7 @@
       if (src) startEmbed(frame, src, f.c + (p ? " — " + p.n : ""));
       else frame.innerHTML = f.loop ? '<img src="' + esc(f.poster) + '" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><video src="' + esc(f.loop) + '" autoplay muted loop playsinline style="object-fit:cover"></video>' : "";
       $("[data-lb-title]", lb).textContent = f.c;
+      { const nb = $('.lb-steps [data-lb-nav="1"]', lb); if (nb && typeof nextIndex === "function") { const n = nextIndex(); nb.textContent = n === cur ? "Next" : "Next: " + films[n].c; } }
       const pe = $("[data-lb-parts]", lb);
       pe.innerHTML = parts.length ? parts.map((q, k) => '<button type="button" data-k="' + k + '" class="' + (q === p ? "pt-on" : "") + '">' + esc(q.n) + "</button>").join("") : "";
       $$("button", pe).forEach((b) => b.addEventListener("click", (e) => {
@@ -113,6 +114,7 @@
       if (e.metaKey || e.ctrlKey || e.shiftKey) return; // let people open the film page in a new tab
       e.preventDefault(); open(+it.dataset.i);
     }));
+
     function step(d) {
       const vis = items.filter((it) => !it.classList.contains("off")).map((it) => +it.dataset.i);
       let k = vis.indexOf(cur); if (k < 0) k = 0;
@@ -124,11 +126,11 @@
     // ---- auto-next: when a film ends, show "Next: title" for 3s, then play the next one
     let nextTimer = null;
     const cancelNext = () => { clearTimeout(nextTimer); nextTimer = null; const o = $(".lb-upnext", frame); if (o) o.remove(); };
-    const nextIndex = () => {
+    function nextIndex() {
       const vis = items.filter((it) => !it.classList.contains("off")).map((it) => +it.dataset.i);
       let k = vis.indexOf(cur); if (k < 0) k = 0;
       return vis[(k + 1) % vis.length];
-    };
+    }
     function onEnded() {
       if (lb.hidden || nextTimer) return;
       const parts = films[cur].parts || [];
@@ -150,6 +152,8 @@
       if (d && d.event === "ended") onEnded();
     });
     lb.addEventListener("click", cancelNext, true);
+    { const o = document.querySelector("[data-lb-open]"); if (o && +o.dataset.lbOpen >= 0) open(+o.dataset.lbOpen); }
+
     document.addEventListener("keydown", (e) => {
       if (lb.hidden) return;
       if (e.key === "ArrowRight") step(1);
@@ -204,3 +208,14 @@
 })();
 
 (function(){var p=document.querySelector("[data-bookpill]"),b=document.getElementById("book");if(!p||!b||!("IntersectionObserver" in window))return;new IntersectionObserver(function(e){p.classList.toggle("gone",e[0].isIntersecting)}).observe(b);})();
+
+// film pages: arrow keys go to the previous / next film
+(() => {
+  const nx = document.querySelector("[data-fp-next]"), pv = document.querySelector("[data-fp-prev]");
+  if (!nx) return;
+  document.addEventListener("keydown", (e) => {
+    if (e.target.closest && e.target.closest("input,textarea")) return;
+    if (e.key === "ArrowRight") location.href = nx.href;
+    if (e.key === "ArrowLeft") location.href = pv.href;
+  });
+})();

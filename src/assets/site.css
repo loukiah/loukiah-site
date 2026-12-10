@@ -314,3 +314,31 @@ video::-webkit-media-controls-panel{display:none!important}
 .ab-mail{margin-top:36px !important}
 .ab-mail a{font-size:22px;color:#161514;text-decoration:none;border-bottom:1px solid #161514;padding-bottom:2px}
 .ab-mail a:hover{border-color:transparent}
+/* lightbox + film page: full-bleed film, text navigation */
+.lb{padding:60px 0 80px}
+.lb-in{width:100%}
+.lb-in>*{margin-left:40px;margin-right:40px}
+.lb-in>.lb-stage,.lb-in>.lb-frame{margin-left:0;margin-right:0}
+.lb-frame{width:100%;max-height:calc(100vh - 60px)}
+.lb-steps a{color:#8f897f;text-decoration:none;font-size:14px;min-height:36px;display:inline-flex;align-items:center}
+.lb-steps a:hover{color:#fff}
+.lb-steps [data-lb-nav="1"],.lb-steps [data-fp-next]{color:#eee}
+.filmpage{background:#0e0d0c;color:#eee;padding:60px 0 80px;min-height:100vh;box-sizing:border-box}
+.filmpage .lb-in{margin:0}
+.fp-name{position:absolute;top:22px;left:40px;color:#fff;text-decoration:none;font-size:14px;min-height:44px;display:flex;align-items:center;margin-top:-11px}
+.filmpage .lb-x{position:absolute;text-decoration:none;display:flex;align-items:center;margin-top:-11px}
+@media (max-width:760px){.lb,.filmpage{padding-top:56px}.lb-in>*{margin-left:16px;margin-right:16px}.lb-in>.lb-stage,.lb-in>.lb-frame{margin:0}.fp-name{left:16px}.filmpage .lb-x{right:16px}}
+.filmpage .lb-x{top:22px}
+@media (max-width:760px){.fp-name,.filmpage .lb-x{top:18px}}
+.lb-frame{max-height:calc(100vh - 130px)}
+@media (max-width:760px){.lb-frame{max-height:none}}
+.lb-stage{position:relative}
+.lb-ar{position:absolute;top:0;bottom:0;width:18%;max-width:220px;display:flex;align-items:center;background:none;border:0;padding:0 32px;color:#fff;cursor:pointer;opacity:0;transition:opacity .25s;z-index:2}
+.lb-ar svg{width:64px;height:24px;filter:drop-shadow(0 1px 6px rgba(0,0,0,.45));transition:transform .25s}
+.lb-ar-l{left:0;justify-content:flex-start}.lb-ar-r{right:0;justify-content:flex-end}
+.lb-stage:hover .lb-ar{opacity:.75}
+.lb-ar:hover{opacity:1!important}
+.lb-ar-l:hover svg{transform:translateX(-6px)}.lb-ar-r:hover svg{transform:translateX(6px)}
+.lb-ar:focus-visible{opacity:1;outline:none}
+@media (hover:none){.lb-ar{opacity:.8;width:auto;padding:0 12px;top:auto;bottom:auto;height:100%}.lb-ar svg{width:40px;height:16px}}
+.lb-ar{top:70px;bottom:70px}
