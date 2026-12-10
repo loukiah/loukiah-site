@@ -21,10 +21,8 @@ about: "Since his brother’s death, 18-year-old Romeo has kept to basketball an
 credits:
   - role: "Director"
     name: "Loukia Hadjiyianni"
-  - role: "Writer"
-    name: "Damian Koufen"
-  - role: "Producer"
-    name: "Benjamin Osberghaus"
+  - role: "Writers"
+    name: "Damian Correa Koufen, Loukia Hadjiyianni"
   - role: "Director of photography"
     name: "Benjamin Osberghaus"
   - role: "Cast"
