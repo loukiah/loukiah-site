@@ -17,7 +17,7 @@ stills:
   - "/media/films/fernblau/fb-07.jpg"
   - "/media/films/fernblau/fb-08.jpg"
   - "/media/films/fernblau/fb-09.jpg"
-about: "Grieving his brother in silence, 18-year-old Romeo holds on to his routines until Sam, a queer new teammate, takes his brother’s place on the basketball team. Caught between resentment and an unexpected closeness, Romeo has to face what he’s been holding back."
+about: "Since his brother’s death, 18-year-old Romeo has kept to basketball and to himself. When Sam, a queer new teammate, takes his brother’s place on the team, Romeo is caught between resentment and an unexpected closeness."
 credits:
   - role: "Director"
     name: "Loukia Hadjiyianni"
