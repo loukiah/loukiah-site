@@ -30,6 +30,7 @@ content:
       - { name: loop, label: Thumbnail clip (short mp4, no sound), type: file }
       - { name: poster, label: Thumbnail still, type: image }
       - { name: video, label: Vimeo link, type: string, description: "For private videos use Vimeo’s Share link, with the part after the number" }
+      - { name: stills, label: "Stills (shown instead of a film when there is no Vimeo link)", type: image, list: true }
       - name: parts
         label: Several videos (e.g. trailer + making of)
         type: object
@@ -45,6 +46,7 @@ content:
         fields:
           - { name: role, label: Role, type: string }
           - { name: name, label: Name, type: string }
+          - { name: url, label: Link (optional), type: string }
       - name: laurels
         label: Laurels
         type: object
